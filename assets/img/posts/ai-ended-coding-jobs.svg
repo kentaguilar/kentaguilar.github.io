@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">A code diff replacing 'coding jobs' with 'engineering jobs, evolved'</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#1a1433"/></linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.6"><stop offset="0" stop-color="#818cf8" stop-opacity="0.35"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="64" y="120" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="76" font-weight="800" fill="#e2e8f0" letter-spacing="-2">AI ended coding jobs<tspan fill="#818cf8">?</tspan></text>
+  <!-- diff window -->
+  <rect x="64" y="180" width="1072" height="330" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="96" y="226" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" fill="#64748b">careers.diff</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="26">
+    <rect x="64" y="252" width="1072" height="52" fill="#fb7185" fill-opacity="0.12"/>
+    <text x="96" y="287" fill="#fb7185">-  role = "writes code all day"</text>
+    <rect x="64" y="308" width="1072" height="52" fill="#fb7185" fill-opacity="0.12"/>
+    <text x="96" y="343" fill="#fb7185">-  value = lines_of_code</text>
+    <rect x="64" y="364" width="1072" height="52" fill="#34d399" fill-opacity="0.12"/>
+    <text x="96" y="399" fill="#34d399">+  role = "designs, reviews, owns outcomes"</text>
+    <rect x="64" y="420" width="1072" height="52" fill="#34d399" fill-opacity="0.12"/>
+    <text x="96" y="455" fill="#34d399">+  value = judgment * ai_leverage</text>
+  </g>
+  <text x="64" y="574" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" fill="#8b9ab3">// spoiler: the job is evolving, not ending</text>
+</svg>

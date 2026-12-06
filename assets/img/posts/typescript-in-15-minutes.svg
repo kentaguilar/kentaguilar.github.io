@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">TypeScript in 15 minutes: an interface definition and a progress ring</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>
+    <linearGradient id="ts" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3178c6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <text x="64" y="118" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800" fill="#e2e8f0" letter-spacing="-2">TypeScript in <tspan fill="url(#ts)">15 minutes</tspan></text>
+  <rect x="64" y="170" width="700" height="390" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="24">
+    <text x="100" y="230"><tspan fill="#c084fc">interface</tspan><tspan fill="#5eead4"> User</tspan><tspan fill="#e2e8f0"> {</tspan></text>
+    <text x="140" y="272" fill="#e2e8f0">id: <tspan fill="#60a5fa">number</tspan>;</text>
+    <text x="140" y="314" fill="#e2e8f0">name: <tspan fill="#60a5fa">string</tspan>;</text>
+    <text x="140" y="356" fill="#e2e8f0">role: <tspan fill="#fde047">"lead"</tspan> | <tspan fill="#fde047">"dev"</tspan>;</text>
+    <text x="100" y="398" fill="#e2e8f0">}</text>
+    <text x="100" y="460"><tspan fill="#c084fc">const</tspan><tspan fill="#e2e8f0"> u: </tspan><tspan fill="#5eead4">User</tspan><tspan fill="#e2e8f0"> = getUser();</tspan></text>
+    <text x="100" y="510" fill="#34d399">// ✓ 0 errors. Ship it.</text>
+  </g>
+  <g transform="translate(965 365)">
+    <rect x="-150" y="-150" width="300" height="300" rx="36" fill="#3178c6"/>
+    <text x="110" y="120" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="120" font-weight="800" fill="#ffffff">TS</text>
+    <circle cx="-80" cy="-80" r="44" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="10"/>
+    <circle cx="-80" cy="-80" r="44" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="69" transform="rotate(-90 -80 -80)"/>
+    <text x="-80" y="-71" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" font-weight="700" fill="#ffffff">15</text>
+  </g>
+</svg>

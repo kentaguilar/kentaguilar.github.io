@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<div class="post kn-project-page" style="--kn-accent: {{ page.accent | default: '#2dd4bf' }}">
+  <a class="kn-back" href="{{ '/projects/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> cd ../projects</a>
+
+  <header class="kn-project-hero">
+    <div class="kn-project-icon"><i class="{{ page.icon | default: 'fa-solid fa-cube' }}"></i></div>
+    <div>
+      <div class="kn-project-meta">
+        <span class="kn-pill">{{ page.category }}</span>
+        {% if page.status -%}
+          <span class="kn-pill kn-pill-status">{{ page.status }}</span>
+        {%- endif %}
+      </div>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="post-description">{{ page.description }}</p>
+    </div>
+  </header>
+
+  {% if page.tech %}
+    <ul class="kn-chips">
+      {% for t in page.tech %}
+        <li>{{ t }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if page.github or page.link %}
+    <div class="kn-project-links">
+      {% if page.github %}
+        <a class="kn-btn" href="{{ page.github }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source on GitHub</a>
+      {% endif %}
+      {% if page.link %}
+        <a class="kn-btn kn-btn-ghost" href="{{ page.link }}" target="_blank" rel="noopener"
+          ><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit</a
+        >
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <article class="kn-project-body">
+    {{ content }}
+  </article>
+</div>
