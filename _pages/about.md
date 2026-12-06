@@ -2,6 +2,7 @@
 layout: about
 title: About
 permalink: /about/
+description: Kent Aguilar is a technology executive and engineering leader focused on enterprise platforms, workflow automation, applied AI and high-trust teams.
 subtitle: Technology Executive · Engineering Leader · Educator
 nav: true
 nav_order: 4
@@ -109,3 +110,24 @@ Kent combines deep, hands-on software engineering with executive leadership. He 
 ## Beyond the day job
 
 Beyond his professional work, Kent is a linguist, writer, educator and entrepreneur, and an active NGO leader in Rotary. He advocates for education, digital transformation, mental health and STEM research, with a strong commitment to developing future leaders and driving meaningful community impact.
+
+## Find me online
+
+<div class="kn-elsewhere">
+  <a class="kn-elsewhere-link" href="https://stackoverflow.com/users/2814021/kent-aguilar" target="_blank" rel="noopener me">
+    <i class="fa-brands fa-stack-overflow"></i>
+    <span><b>Stack Overflow</b><small>answers &amp; questions</small></span>
+  </a>
+  <a class="kn-elsewhere-link" href="https://github.com/kentaguilar" target="_blank" rel="noopener me">
+    <i class="fa-brands fa-github"></i>
+    <span><b>GitHub</b><small>@kentaguilar</small></span>
+  </a>
+  <a class="kn-elsewhere-link" href="https://medium.com/@kentaguilar" target="_blank" rel="noopener me">
+    <i class="fa-brands fa-medium"></i>
+    <span><b>Medium</b><small>articles &amp; essays</small></span>
+  </a>
+  <a class="kn-elsewhere-link kn-elsewhere-cta" href="{{ '/contact/' | relative_url }}">
+    <i class="fa-solid fa-paper-plane"></i>
+    <span><b>Work with me</b><small>roles &amp; partnerships</small></span>
+  </a>
+</div>

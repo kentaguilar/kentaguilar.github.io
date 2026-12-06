@@ -14,6 +14,10 @@
   <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
 {% endif %}
 
+{% assign is_home = false %}
+{% if page.url == '/' or page.url == '/index.html' %}
+  {% assign is_home = true %}
+{% endif %}
 {% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
 
 <!-- Standard metadata -->
@@ -28,17 +32,21 @@
   {% endif %}
   {% if page.url == '/blog/index.html' %}
     {{ page.title }} | {{ title }}
-  {% elsif page.title != 'blank' and page.url != '/' %}
+  {% elsif page.title != 'blank' and is_home == false %}
     {% if page.title == null or page.title == '' %}
       {{ page.date | date: '%Y' }} | {{ title }}
     {% else %}
       {{ page.title }} | {{ title }}
     {% endif %}
   {% else %}
-    {{ title }}
+    {{ title -}}
+    {%- if site.seo_tagline %} | {{ site.seo_tagline }}{% endif %}
   {% endif %}
 </title>
 <meta name="author" content="{{ author_name }}">
+{% if page.noindex %}
+  <meta name="robots" content="noindex, follow">
+{% endif %}
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
@@ -51,24 +59,51 @@
   {% endunless %}
 {% endif %}
 
+{% assign og_img = site.og_image %}
+{% if page.og_image %}
+  {% assign og_img = page.og_image %}
+{% elsif page.thumbnail %}
+  {% if page.thumbnail contains '.svg' %}
+    {% assign og_img = page.thumbnail | replace: 'assets/img/posts/', 'assets/img/og/' | replace: '.svg', '.png' %}
+  {% else %}
+    {% assign og_img = page.thumbnail %}
+  {% endif %}
+{% endif %}
+{% if og_img %}
+  {% unless og_img contains '://' %}
+    {% assign og_img = og_img | absolute_url %}
+  {% endunless %}
+{% endif %}
+
 {% if site.serve_og_meta %}
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta
+    property="og:title"
+    content="{% if page.title and is_home == false %}{{ page.title }} | {{ title }}{% else %}{{ title }}{% if site.seo_tagline %} | {{ site.seo_tagline }}{% endif %}{% endif %}"
+  >
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  {% if og_img %}
+    <meta property="og:image" content="{{ og_img }}">
+    <meta property="og:image:alt" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
+  {% if is_blog_post and page.date %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+    <meta property="article:author" content="{{ author_name }}">
+    {% for tag in page.tags %}
+      <meta property="article:tag" content="{{ tag }}">
+    {% endfor %}
+  {% endif %}
 
   <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  {% if og_img %}
+    <meta name="twitter:image" content="{{ og_img }}">
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">
@@ -223,22 +258,54 @@
     {% endcase %}
   {% endfor %}
 
-  <script type="application/ld+json">
+  {% capture person_json %}
     {
-        "author":
-        {
-            "@type": "Person",
-            "name": "{{ author_name }}"
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": "{% if page.description %}{{ page.description }}{% else if site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
-        {% if sameaslinks != blank %}
-        "sameAs": {{ sameaslinks | jsonify }},
-        {% endif %}
-        "name": "{{ author_name }}",
-        "@context": "https://schema.org"
+      "@type": "Person",
+      "@id": "{{ site.url }}{{ site.baseurl }}/#person",
+      "name": "{{ author_name | strip }}",
+      "alternateName": "Kent Aguilar",
+      "url": "{{ '/about/' | absolute_url }}",
+      "image": "{{ '/assets/img/propic.jpg' | absolute_url }}",
+      "jobTitle": "Technology Executive",
+      "description": {{ site.description | strip | jsonify }},
+      "knowsAbout": ["Software Engineering", "Engineering Leadership", "Artificial Intelligence", "Workflow Automation", "Digital Transformation", "Agile and Scrum"]{% if sameaslinks != blank %},
+      "sameAs": {{ sameaslinks | jsonify }}{% endif %}
     }
+  {% endcapture %}
+  <script type="application/ld+json">
+    {% if is_blog_post %}
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": {{ page.title | jsonify }},
+        "description": {{ page.description | default: site.description | strip | jsonify }},
+        "url": "{{ page.url | absolute_url }}",
+        "mainEntityOfPage": "{{ page.url | absolute_url }}",
+        {% if og_img %}"image": "{{ og_img }}",{% endif %}
+        "datePublished": "{{ page.date | date_to_xmlschema }}",
+        "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+        {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ', ' | jsonify }},{% endif %}
+        "author": {{ person_json }},
+        "publisher": { "@id": "{{ site.url }}{{ site.baseurl }}/#person" }
+      }
+    {% elsif is_home or page.url == '/about/' %}
+      {
+        "@context": "https://schema.org",
+        "@type": "{% if page.url == '/about/' %}ProfilePage{% else %}WebSite{% endif %}",
+        "name": "{{ author_name | strip }}",
+        "url": "{{ page.url | absolute_url }}",
+        "description": {{ site.description | strip | jsonify }},
+        {% if page.url == '/about/' %}"mainEntity"{% else %}"author"{% endif %}: {{ person_json }}
+      }
+    {% else %}
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": {{ page.title | default: author_name | jsonify }},
+        "url": "{{ page.url | absolute_url }}",
+        "description": {{ page.description | default: site.description | strip | jsonify }},
+        "author": {{ person_json }}
+      }
+    {% endif %}
   </script>
 {% endif %}

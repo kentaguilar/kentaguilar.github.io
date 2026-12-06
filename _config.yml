@@ -6,15 +6,18 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Kent Niño
 middle_name: L.
 last_name: Aguilar
+seo_tagline: Technology Executive, Engineering & AI Leader # appended to the home page title for search results
 contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
+  For work and partnership inquiries, use the contact page.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Kent Aguilar is a technology executive and engineering leader writing about software engineering,
+  AI, workflow automation and leadership, and building platforms that matter.
 # footer_text: >
 #   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 #   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 #   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Kent Aguilar, technology executive, engineering leadership, AI, Claude, workflow automation, Make, digital transformation, software engineering, ASP.NET Core, Go, Philippines # add your own keywords or leave empty
+timezone: Asia/Manila # used for post dates
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -63,9 +66,9 @@ max_width: 1000px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: /assets/img/og/og-default.png # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -216,6 +219,44 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Theme demo content: keep it out of search engines
+  - scope:
+      path: ""
+      type: books
+    values:
+      sitemap: false
+      noindex: true
+  - scope:
+      path: ""
+      type: news
+    values:
+      sitemap: false
+      noindex: true
+  - scope:
+      path: "_pages/cv.md"
+    values:
+      sitemap: false
+      noindex: true
+  - scope:
+      path: "_pages/books.md"
+    values:
+      sitemap: false
+      noindex: true
+  - scope:
+      path: "_pages/news.md"
+    values:
+      sitemap: false
+      noindex: true
+  - scope:
+      path: "_pages/profiles.md"
+    values:
+      sitemap: false
+      noindex: true
+  - scope:
+      path: "_pages/dropdown.md"
+    values:
+      sitemap: false
+      noindex: true
 
 sass:
   style: compressed
@@ -248,7 +289,7 @@ jekyll-archives:
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
   books:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    enabled: [] # demo bookshelf archives disabled; add year, tags, categories back if you use the bookshelf
 
 display_tags: ["ai", "automation", "leadership", "python", "typescript"] # these tags will be displayed on the front page of your blog
 display_categories: ["ai", "engineering", "leadership"] # these categories will be displayed on the front page of your blog
