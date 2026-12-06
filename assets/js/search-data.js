@@ -9,8 +9,8 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-blog",
-          title: "Blog",
+  },{id: "nav-home",
+          title: "Home",
           description: "",
           section: "Navigation",
           handler: () => {
@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "A growing collection of your cool projects.",
+          description: "Platforms, products, open-source tools and AI experiments I have built and led.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -32,12 +32,85 @@ ninja.data = [{
           },
         },{id: "nav-about",
           title: "About",
-          description: "",
+          description: "Kent Aguilar is a technology executive and engineering leader focused on enterprise platforms, workflow automation, applied AI and high-trust teams.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/about/";
           },
-        },{id: "post-claude-and-the-ai-augmented-team-lessons-from-putting-ai-to-work",
+        },{id: "nav-contact",
+          title: "Contact",
+          description: "Work inquiries, partnerships, speaking and advisory. Send Kent Aguilar a message.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/contact/";
+          },
+        },{id: "post-the-systems-thinker-why-the-best-leaders-stop-fixing-problems",
+        
+          title: "The Systems Thinker: Why the Best Leaders Stop Fixing Problems",
+        
+        description: "Most problems leaders face are not events to be fixed but patterns produced by the system around them. Notes on learning to see, and lead, the whole.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/the-systems-thinker/";
+          
+        },
+      },{id: "post-corporate-leadership-strategy-in-the-age-of-ai",
+        
+          title: "Corporate Leadership Strategy in the Age of AI",
+        
+        description: "AI is no longer an IT project. Here is how executives can set strategy, govern risk, and lead people through an AI transformation that actually creates value.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/corporate-leadership-strategy-and-ai/";
+          
+        },
+      },{id: "post-doing-agile-scrum-when-you-are-an-experienced-project-manager",
+        
+          title: "Doing Agile Scrum When You Are an Experienced Project Manager",
+        
+        description: "Your project management experience is an asset in Scrum, as long as you know which habits to keep and which to unlearn.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/agile-scrum-for-experienced-project-managers/";
+          
+        },
+      },{id: "post-typescript-in-15-minutes",
+        
+          title: "TypeScript in 15 Minutes",
+        
+        description: "A fast, practical tour of TypeScript for developers who already know some JavaScript.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/typescript-in-15-minutes/";
+          
+        },
+      },{id: "post-python-in-2-minutes",
+        
+          title: "Python in 2 Minutes",
+        
+        description: "The essentials of Python on a single page. Set a timer and read fast.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/python-in-2-minutes/";
+          
+        },
+      },{id: "post-ai-ended-coding-jobs",
+        
+          title: "AI Ended Coding Jobs?",
+        
+        description: "AI can write code now. That does not mean the end of software engineers. It means the job is changing, fast.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/ai-ended-coding-jobs/";
+          
+        },
+      },{id: "post-claude-and-the-ai-augmented-team-lessons-from-putting-ai-to-work",
         
           title: "Claude and the AI-Augmented Team - Lessons from Putting AI to Work",
         
@@ -61,13 +134,35 @@ ninja.data = [{
         },
       },{id: "post-leading-with-purpose-creating-hope-through-service-and-leadership",
         
-          title: "Leading with Purpose - Creating Hope Through Service and Leadership",
+          title: "Leading with Purpose: Creating Hope Through Service and Leadership",
         
         description: "Empowering communities through compassion, action, and meaningful change.",
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/blog/2025/plotly/";
+            window.location.href = "/blog/2025/leading-with-purpose/";
+          
+        },
+      },{id: "post-building-a-product-that-matters",
+        
+          title: "Building a Product That Matters",
+        
+        description: "How purpose, empathy, and execution drive meaningful innovation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/building-a-product-that-matters/";
+          
+        },
+      },{id: "post-the-critical-role-of-a-club-management-system-in-modern-organizations",
+        
+          title: "The Critical Role of a Club Management System in Modern Organizations",
+        
+        description: "Why clubs and associations are centralizing operations, engagement and finances in one digital platform.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/club-management-system/";
           
         },
       },{id: "books-the-godfather",
@@ -86,64 +181,61 @@ ninja.data = [{
             },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
           title: 'A simple inline announcement with Markdown emoji! :sparkles: :smile:',
           description: "",
-          section: "News",},{id: "projects-project-1",
-          title: 'project 1',
-          description: "with background image",
+          section: "News",},{id: "projects-campaign-studio",
+          title: 'Campaign Studio',
+          description: "A marketing content pipeline run with Claude Code that turns one product brief into on-brand campaign assets, with every piece reviewed before it ships.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/1_project/";
-            },},{id: "projects-project-2",
-          title: 'project 2',
-          description: "a project with a background image and giscus comments",
+              window.location.href = "/projects/1_campaign-studio/";
+            },},{id: "projects-intake-autopilot",
+          title: 'Intake Autopilot',
+          description: "A Make + AI workflow that classifies, summarizes and routes incoming requests, with a human approving every reply.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/2_project/";
-            },},{id: "projects-project-3-with-very-long-name",
-          title: 'project 3 with very long name',
-          description: "a project that redirects to another website",
+              window.location.href = "/projects/2_intake-autopilot/";
+            },},{id: "projects-rapidorm",
+          title: 'RapidORM',
+          description: "Dynamic object-relational mapping for .NET that lets you run CRUD operations on the fly across SQL Server, MySQL and SQLite.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/3_project/";
-            },},{id: "projects-project-4",
-          title: 'project 4',
-          description: "another without an image",
+              window.location.href = "/projects/3_rapidorm/";
+            },},{id: "projects-chatexpress",
+          title: 'ChatExpress',
+          description: "A lightweight real-time chat app with a public room and private one-to-one conversations.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/4_project/";
-            },},{id: "projects-project-5",
-          title: 'project 5',
-          description: "a project with a background image",
+              window.location.href = "/projects/4_chatexpress/";
+            },},{id: "projects-clinic-management-system",
+          title: 'Clinic Management System',
+          description: "A digital front desk and back office for clinics, covering patients, appointments, consultations and billing.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/5_project/";
-            },},{id: "projects-project-6",
-          title: 'project 6',
-          description: "a project with no image",
+              window.location.href = "/projects/5_clinic-management-system/";
+            },},{id: "projects-club-management-system",
+          title: 'Club Management System',
+          description: "A platform for clubs and associations to manage members, dues, events and communication in one place.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/6_project/";
-            },},{id: "projects-project-7",
-          title: 'project 7',
-          description: "with background image",
+              window.location.href = "/projects/6_club-management-system/";
+            },},{id: "projects-point-of-sale-system",
+          title: 'Point of Sale System',
+          description: "A fast checkout and inventory platform for retail, with sales, stock and reports in real time.",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/7_project/";
-            },},{id: "projects-project-8",
-          title: 'project 8',
-          description: "an other project with a background image and giscus comments",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/8_project/";
-            },},{id: "projects-project-9",
-          title: 'project 9',
-          description: "another project with an image 🎉",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/9_project/";
+              window.location.href = "/projects/7_point-of-sale-system/";
             },},{
-        id: 'social-email',
-        title: 'email',
+        id: 'social-github',
+        title: 'GitHub',
         section: 'Socials',
         handler: () => {
-          window.open("mailto:%79%6F%75@%65%78%61%6D%70%6C%65.%63%6F%6D", "_blank");
+          window.open("https://github.com/kentaguilar", "_blank");
         },
       },{
-        id: 'social-inspire',
-        title: 'Inspire HEP',
+        id: 'social-medium',
+        title: 'Medium',
         section: 'Socials',
         handler: () => {
-          window.open("https://inspirehep.net/authors/1010907", "_blank");
+          window.open("https://medium.com/@kentaguilar", "_blank");
+        },
+      },{
+        id: 'social-stackoverflow',
+        title: 'Stackoverflow',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://stackoverflow.com/users/2814021/kent-aguilar", "_blank");
         },
       },{
         id: 'social-rss',
@@ -151,20 +243,6 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("/feed.xml", "_blank");
-        },
-      },{
-        id: 'social-scholar',
-        title: 'Google Scholar',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://scholar.google.com/citations?user=qc6CJjYAAAAJ", "_blank");
-        },
-      },{
-        id: 'social-custom_social',
-        title: 'Custom_social',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://www.alberteinstein.com/", "_blank");
         },
       },{
       id: 'light-theme',

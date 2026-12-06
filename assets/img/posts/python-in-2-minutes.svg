@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">Python in 2 minutes: a timer beside a short Python snippet</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0f1d2e"/></linearGradient>
+    <linearGradient id="py" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <text x="64" y="118" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="72" font-weight="800" fill="#e2e8f0" letter-spacing="-2">Python in <tspan fill="url(#py)">2 minutes</tspan></text>
+  <!-- code -->
+  <rect x="64" y="170" width="660" height="390" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="24">
+    <text x="100" y="230"><tspan fill="#c084fc">def</tspan><tspan fill="#60a5fa"> greet</tspan><tspan fill="#e2e8f0">(name):</tspan></text>
+    <text x="140" y="272"><tspan fill="#c084fc">return</tspan><tspan fill="#fde047"> f"Hello, </tspan><tspan fill="#e2e8f0">{name}</tspan><tspan fill="#fde047">"</tspan></text>
+    <text x="100" y="334" fill="#e2e8f0">skills = [<tspan fill="#fde047">"ai"</tspan>, <tspan fill="#fde047">"go"</tspan>]</text>
+    <text x="100" y="376"><tspan fill="#c084fc">for</tspan><tspan fill="#e2e8f0"> s </tspan><tspan fill="#c084fc">in</tspan><tspan fill="#e2e8f0"> skills:</tspan></text>
+    <text x="140" y="418" fill="#e2e8f0"><tspan fill="#60a5fa">print</tspan>(greet(s))</text>
+    <text x="100" y="480" fill="#64748b"># &gt;&gt;&gt; readable, fast, fun</text>
+    <rect x="100" y="506" width="14" height="28" fill="#2dd4bf"/>
+  </g>
+  <!-- timer -->
+  <g transform="translate(940 360)">
+    <circle r="160" fill="none" stroke="#1e293b" stroke-width="22"/>
+    <circle r="160" fill="none" stroke="url(#py)" stroke-width="22" stroke-linecap="round" stroke-dasharray="1005" stroke-dashoffset="250" transform="rotate(-90)"/>
+    <text y="18" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="66" font-weight="700" fill="#e2e8f0">2:00</text>
+    <text y="62" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" fill="#8b9ab3">min read</text>
+  </g>
+</svg>
