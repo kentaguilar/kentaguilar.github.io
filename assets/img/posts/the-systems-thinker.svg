@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">An iceberg diagram: events above the waterline; patterns, structures and mental models below</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#101a30"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a3a"/><stop offset="1" stop-color="#0a1426"/></linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.55"/><stop offset="1" stop-color="#818cf8" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect y="230" width="1200" height="400" fill="url(#sea)"/>
+  <path d="M0 230 Q 150 222 300 230 T 600 230 T 900 230 T 1200 230" stroke="#5eead4" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <text x="64" y="92" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" fill="#2dd4bf">$ look --below-the-surface</text>
+  <text x="64" y="150" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" fill="#e2e8f0" letter-spacing="-1.5">The Systems <tspan fill="url(#ac)">Thinker</tspan></text>
+
+  <!-- iceberg tip -->
+  <path d="M780 230 L840 150 L880 175 L920 120 L980 230 Z" fill="url(#ice)"/>
+  <!-- iceberg body -->
+  <path d="M780 230 L980 230 L1060 330 L1080 430 L1030 540 L900 590 L760 545 L700 430 L720 320 Z" fill="url(#deep)" stroke="#5eead4" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- layer guides -->
+  <g stroke="#94a3b8" stroke-opacity="0.25" stroke-dasharray="4 8">
+    <line x1="64" y1="330" x2="1100" y2="330"/>
+    <line x1="64" y1="430" x2="1100" y2="430"/>
+    <line x1="64" y1="530" x2="1100" y2="530"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', Consolas, monospace">
+    <text x="64" y="215" font-size="24" fill="#e2e8f0">events</text>
+    <text x="230" y="215" font-size="18" fill="#94a3b8">what happened?</text>
+    <text x="64" y="300" font-size="24" fill="#5eead4">patterns</text>
+    <text x="230" y="300" font-size="18" fill="#94a3b8">what keeps happening?</text>
+    <text x="64" y="400" font-size="24" fill="#5eead4">structures</text>
+    <text x="230" y="400" font-size="18" fill="#94a3b8">what is causing the pattern?</text>
+    <text x="64" y="500" font-size="24" fill="#a5b4fc">mental models</text>
+    <text x="270" y="500" font-size="18" fill="#94a3b8">what do we believe?</text>
+    <text x="64" y="594" font-size="18" fill="#64748b">// leverage increases with depth</text>
+  </g>
+  <path d="M640 260 V 560" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M628 545 L640 568 L652 545" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
