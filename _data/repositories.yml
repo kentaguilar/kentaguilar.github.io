@@ -1,10 +1,66 @@
-github_users:
-  - kentaguilar
+# Data for the /repositories/ page (_pages/repositories.md).
+# Stars and forks here are fallbacks; the page refreshes them from the
+# GitHub API in the visitor's browser when it can.
 
-repo_description_lines_max: 2
+profile:
+  username: kentaguilar
+  name: Kent Aguilar
+  public_repos: 68
+  followers: 18
 
-github_repos:
-  - kentaguilar/RapidORM
-  - kentaguilar/HandyMVC
-  - kentaguilar/ChatExpress
-  - kentaguilar/awesome-react-native
+# Colors follow GitHub's language colors.
+language_colors:
+  C#: "#178600"
+  PHP: "#4F5D95"
+  JavaScript: "#f1e05a"
+  Go: "#00ADD8"
+  HTML: "#e34c26"
+  Python: "#3572A5"
+  Ruby: "#701516"
+
+featured:
+  - name: RapidORM
+    description: Dynamic object-relational mapping for fast, low-ceremony CRUD operations in .NET.
+    language: C#
+    stars: 0
+    forks: 1
+  - name: RapidEntityCreator
+    description: Class model generation tool that scaffolds entities for RapidORM.
+    language: C#
+    stars: 0
+    forks: 0
+  - name: WinSCPHelper
+    description: Library for remote server file management over SFTP. Upload and download files with a few lines of code.
+    language: C#
+    stars: 0
+    forks: 2
+  - name: DesignPatterns
+    description: A collection of classic software design patterns implemented in C#.
+    language: C#
+    stars: 0
+    forks: 1
+  - name: HandyMVC
+    description: A light and functional PHP MVC framework.
+    language: PHP
+    stars: 1
+    forks: 0
+  - name: UrbanTemplate
+    description: A straightforward PHP template engine.
+    language: PHP
+    stars: 0
+    forks: 0
+  - name: ChatExpress
+    description: Easy-to-use real-time chat app built with Node.js.
+    language: JavaScript
+    stars: 0
+    forks: 0
+  - name: UserManager
+    description: Node and Express API that authenticates and registers users against MongoDB.
+    language: HTML
+    stars: 0
+    forks: 0
+  - name: GoTaskManager
+    description: A simple task manager written in Go.
+    language: Go
+    stars: 0
+    forks: 0

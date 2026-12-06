@@ -285,6 +285,47 @@ body .post p {
   }
 }
 
+@media (min-width: 768px) {
+  .kn-grid.kn-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Toolkit: labeled rows of chips
+.kn-toolkit {
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+  padding: 0.4rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.kn-toolkit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+
+  & + & {
+    border-top: 1px dashed var(--global-divider-color);
+  }
+
+  .kn-chips {
+    margin: 0;
+    flex: 1;
+  }
+}
+
+.kn-toolkit-label {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--global-text-color-light);
+  min-width: 10rem;
+}
+
 // Tech stack chips
 .kn-chips {
   display: flex;
@@ -485,4 +526,224 @@ footer.sticky-bottom {
   font-size: 0.72rem;
   letter-spacing: 0.01em;
   border-top: 1px solid var(--global-divider-color);
+}
+
+// ---------------------------------------------------------------------------
+// Repositories page
+// ---------------------------------------------------------------------------
+
+.kn-prompt {
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+
+  .kn-prompt-sign {
+    color: var(--global-theme-color);
+    margin-right: 0.4rem;
+  }
+}
+
+.kn-gh-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 14px;
+}
+
+.kn-gh-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--global-theme-color);
+  box-shadow: 0 0 0 6px var(--global-glow);
+}
+
+.kn-gh-id {
+  flex: 1;
+  min-width: 200px;
+
+  .kn-gh-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-top: 0.3rem;
+  }
+
+  .kn-gh-handle {
+    font-family: $font-mono;
+    font-size: 0.85rem;
+    color: var(--global-theme-color);
+  }
+}
+
+.kn-gh-stats {
+  display: flex;
+  gap: 1.75rem;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .kn-gh-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .kn-gh-label {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--global-text-color-light);
+  }
+}
+
+.kn-lang-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 1.5rem 0 0.75rem;
+  background: var(--global-divider-color);
+
+  span + span {
+    border-left: 2px solid var(--global-bg-color);
+  }
+}
+
+.kn-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+
+  b {
+    color: var(--global-text-color);
+    font-weight: 500;
+  }
+}
+
+.kn-lang-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: 0;
+}
+
+.kn-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+a.kn-repo {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--global-theme-color);
+    box-shadow: 0 16px 34px -18px var(--global-glow);
+    text-decoration: none;
+
+    .kn-repo-name {
+      color: var(--global-theme-color);
+    }
+
+    .kn-repo-ext {
+      opacity: 1;
+    }
+  }
+
+  .kn-repo-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--global-theme-color);
+  }
+
+  .kn-repo-name {
+    font-family: $font-mono;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--global-text-color);
+    transition: color 0.15s ease;
+  }
+
+  .kn-repo-ext {
+    margin-left: auto;
+    font-size: 0.75rem;
+    opacity: 0.35;
+    transition: opacity 0.15s ease;
+  }
+
+  .kn-repo-desc {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--global-text-color-light);
+    margin: 0.6rem 0 0.9rem;
+  }
+
+  .kn-repo-meta {
+    display: flex;
+    gap: 1.1rem;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+.kn-repo-cta {
+  text-align: center;
+  margin: 2rem 0 1rem;
+}
+
+a.kn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--global-theme-color);
+  color: var(--global-theme-color);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: var(--global-theme-color);
+    color: var(--global-hover-text-color);
+    text-decoration: none;
+  }
 }
