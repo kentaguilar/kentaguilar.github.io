@@ -19,6 +19,12 @@ pagination:
 
 <div class="post">
 
+  <section class="kn-hero">
+    <div class="kn-prompt"><span class="kn-prompt-sign">$</span>cat ./notes --sort=latest</div>
+    <h1>Engineering, leadership &amp; <span class="kn-accent">digital transformation.</span></h1>
+    <p>Notes from leading teams, shipping platforms, and building what's next.</p>
+  </section>
+
   <ul class="post-list">
 
     {% if page.pagination.enabled %}
