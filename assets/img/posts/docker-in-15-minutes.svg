@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">Docker in 15 minutes: stacked containers next to a terminal running docker compose up</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0c1d33"/></linearGradient>
+    <linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2496ed"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <text x="64" y="118" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800" fill="#e2e8f0" letter-spacing="-2">Docker in <tspan fill="url(#dk)">15 minutes</tspan></text>
+
+  <!-- terminal -->
+  <rect x="64" y="170" width="640" height="390" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="98" cy="202" r="7" fill="#fb7185"/><circle cx="122" cy="202" r="7" fill="#fbbf24"/><circle cx="146" cy="202" r="7" fill="#34d399"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="22">
+    <text x="96" y="262" fill="#2dd4bf">$</text><text x="124" y="262" fill="#e2e8f0">docker compose up -d</text>
+    <text x="96" y="302" fill="#94a3b8">[+] Running 4/4</text>
+    <text x="110" y="338" fill="#94a3b8"><tspan fill="#34d399">✔</tspan> Network app_default   <tspan fill="#34d399">Created</tspan></text>
+    <text x="110" y="372" fill="#94a3b8"><tspan fill="#34d399">✔</tspan> Container app-db-1    <tspan fill="#34d399">Started</tspan></text>
+    <text x="110" y="406" fill="#94a3b8"><tspan fill="#34d399">✔</tspan> Container app-cache-1 <tspan fill="#34d399">Started</tspan></text>
+    <text x="110" y="440" fill="#94a3b8"><tspan fill="#34d399">✔</tspan> Container app-web-1   <tspan fill="#34d399">Started</tspan></text>
+    <text x="96" y="490" fill="#2dd4bf">$</text><text x="124" y="490" fill="#e2e8f0">curl localhost:3000</text>
+    <text x="96" y="526" fill="#5eead4">Hello from a container!</text>
+  </g>
+
+  <!-- stacked containers -->
+  <g transform="translate(780 190)">
+    <g>
+      <rect x="0" y="240" width="340" height="96" rx="12" fill="#0f2a44" stroke="#2496ed" stroke-width="3"/>
+      <g stroke="#2496ed" stroke-opacity="0.5" stroke-width="3"><line x1="40" y1="256" x2="40" y2="320"/><line x1="80" y1="256" x2="80" y2="320"/><line x1="120" y1="256" x2="120" y2="320"/><line x1="160" y1="256" x2="160" y2="320"/><line x1="200" y1="256" x2="200" y2="320"/><line x1="240" y1="256" x2="240" y2="320"/><line x1="280" y1="256" x2="280" y2="320"/></g>
+      <rect x="110" y="270" width="120" height="40" rx="8" fill="#0f2a44"/>
+      <text x="170" y="298" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="700" fill="#e2e8f0">db</text>
+    </g>
+    <g>
+      <rect x="0" y="124" width="340" height="96" rx="12" fill="#0f2f3a" stroke="#2dd4bf" stroke-width="3"/>
+      <g stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="3"><line x1="40" y1="140" x2="40" y2="204"/><line x1="80" y1="140" x2="80" y2="204"/><line x1="120" y1="140" x2="120" y2="204"/><line x1="160" y1="140" x2="160" y2="204"/><line x1="200" y1="140" x2="200" y2="204"/><line x1="240" y1="140" x2="240" y2="204"/><line x1="280" y1="140" x2="280" y2="204"/></g>
+      <rect x="110" y="154" width="120" height="40" rx="8" fill="#0f2f3a"/>
+      <text x="170" y="182" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="700" fill="#e2e8f0">web</text>
+    </g>
+    <g>
+      <rect x="0" y="8" width="340" height="96" rx="12" fill="#1c1f3d" stroke="#818cf8" stroke-width="3"/>
+      <g stroke="#818cf8" stroke-opacity="0.5" stroke-width="3"><line x1="40" y1="24" x2="40" y2="88"/><line x1="80" y1="24" x2="80" y2="88"/><line x1="120" y1="24" x2="120" y2="88"/><line x1="160" y1="24" x2="160" y2="88"/><line x1="200" y1="24" x2="200" y2="88"/><line x1="240" y1="24" x2="240" y2="88"/><line x1="280" y1="24" x2="280" y2="88"/></g>
+      <rect x="110" y="38" width="120" height="40" rx="8" fill="#1c1f3d"/>
+      <text x="170" y="66" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="700" fill="#e2e8f0">cache</text>
+    </g>
+  </g>
+</svg>
