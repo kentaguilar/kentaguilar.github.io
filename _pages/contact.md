@@ -39,7 +39,6 @@ nav_order: 5
       <!-- FormSubmit settings -->
       <input type="hidden" name="_subject" value="New inquiry from kentaguilar.github.io">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="{{ '/contact/' | absolute_url }}?sent=1">
       <input type="hidden" name="_blacklist" value="crypto, casino, viagra, seo services, backlinks, guest post, loan offer">
       <!-- Honeypot: humans never see or fill this -->
       <div class="kn-hp" aria-hidden="true">
@@ -83,7 +82,7 @@ nav_order: 5
       <p class="kn-form-error" id="kn-form-error" role="alert" hidden></p>
 
       <button class="kn-btn kn-btn-solid kn-submit" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
-      <p class="kn-form-note">Protected against spam with a CAPTCHA step. Your details are only used to reply to you.</p>
+      <p class="kn-form-note">Protected against spam. Your details are only used to reply to you.</p>
       <noscript><p class="kn-form-error">Please enable JavaScript to send a message.</p></noscript>
     </form>
 
@@ -95,40 +94,72 @@ nav_order: 5
     var form = document.getElementById("kn-contact-form");
     var error = document.getElementById("kn-form-error");
     var success = document.getElementById("kn-contact-success");
+    var button = form.querySelector(".kn-submit");
+    var buttonHtml = button.innerHTML;
     var loadedAt = Date.now();
-
-    if (/[?&]sent=1/.test(window.location.search)) {
-      form.hidden = true;
-      success.hidden = false;
-    }
 
     function fail(msg) {
       error.textContent = msg;
       error.hidden = false;
     }
 
+    function done() {
+      form.hidden = true;
+      success.hidden = false;
+    }
+
     form.addEventListener("submit", function (e) {
+      e.preventDefault();
       error.hidden = true;
       // Bots tend to fill every field and submit instantly.
       if (form.elements["_honey"].value) {
-        e.preventDefault();
+        done();
         return;
       }
       if (Date.now() - loadedAt < 4000) {
-        e.preventDefault();
         fail("That was quick! Please take a moment to review your message and try again.");
         return;
       }
       if (!form.checkValidity()) {
-        e.preventDefault();
         var bad = form.querySelector(":invalid");
         if (bad) bad.focus();
         fail(bad && bad.id === "kn-message" ? "Please write a message of at least 20 characters." : "Please fill in your name, a valid email and a message.");
         return;
       }
+
+      var data = {};
+      new FormData(form).forEach(function (value, key) {
+        data[key] = value;
+      });
+      button.disabled = true;
+      button.textContent = "Sending...";
+
       // The address is assembled here so it never appears in the page source.
       var parts = ["kent.aguilar.sp", "gmail.com"];
-      form.action = "https://formsubmit.co/" + parts.join("@");
+      fetch("https://formsubmit.co/ajax/" + parts.join("@"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+        // Send the full page URL: FormSubmit identifies (and activates) forms by it.
+        referrerPolicy: "no-referrer-when-downgrade",
+      })
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (json) {
+          if (String(json.success) === "true") {
+            done();
+          } else {
+            fail(json.message || "Your message could not be sent. Please try again later.");
+          }
+        })
+        .catch(function () {
+          fail("Your message could not be sent. Please check your connection and try again.");
+        })
+        .finally(function () {
+          button.disabled = false;
+          button.innerHTML = buttonHtml;
+        });
     });
   })();
 </script>
