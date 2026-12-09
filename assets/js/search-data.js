@@ -44,7 +44,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/contact/";
           },
-        },{id: "post-the-systems-thinker-why-the-best-leaders-stop-fixing-problems",
+        },{id: "post-docker-in-15-minutes",
+        
+          title: "Docker in 15 Minutes",
+        
+        description: "A fast, practical tour of Docker, from your first container to a multi-service app with Docker Compose.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/docker-in-15-minutes/";
+          
+        },
+      },{id: "post-the-systems-thinker-why-the-best-leaders-stop-fixing-problems",
         
           title: "The Systems Thinker: Why the Best Leaders Stop Fixing Problems",
         
