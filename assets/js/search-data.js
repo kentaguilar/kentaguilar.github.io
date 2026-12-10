@@ -44,7 +44,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/contact/";
           },
-        },{id: "post-docker-in-15-minutes",
+        },{id: "post-ai-agents-in-practice-what-they-are-how-they-work-and-where-they-break",
+        
+          title: "AI Agents in Practice - What They Are, How They Work, and Where...",
+        
+        description: "A practical, slightly opinionated look at AI agents, from the basic loop and tool calling to memory, multi-agent setups, evaluation and the guardrails that keep them out of trouble.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/ai-agents-in-practice/";
+          
+        },
+      },{id: "post-docker-in-15-minutes",
         
           title: "Docker in 15 Minutes",
         
