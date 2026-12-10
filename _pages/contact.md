@@ -4,7 +4,7 @@ title: Contact
 permalink: /contact/
 description: Work inquiries, partnerships, speaking and advisory. Send Kent Aguilar a message.
 nav: true
-nav_order: 5
+nav_order: 6
 ---
 
 <div class="kn-contact">

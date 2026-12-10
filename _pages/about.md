@@ -5,7 +5,7 @@ permalink: /about/
 description: Kent Aguilar is a technology executive and engineering leader focused on enterprise platforms, workflow automation, applied AI and high-trust teams.
 subtitle: Technology Executive · Engineering Leader · Educator
 nav: true
-nav_order: 4
+nav_order: 5
 
 profile:
   align: right

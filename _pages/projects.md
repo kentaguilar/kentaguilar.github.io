@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 description: Platforms, products, open-source tools and AI experiments I have built and led.
 nav: true
-nav_order: 2
+nav_order: 3
 ---
 
 {% assign projects = site.projects | sort: "importance" %}

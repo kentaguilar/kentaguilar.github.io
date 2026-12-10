@@ -4,7 +4,7 @@ permalink: /repositories/
 title: Repos
 description: Open-source work, experiments and tools from over a decade of building software.
 nav: true
-nav_order: 3
+nav_order: 4
 ---
 
 {% assign gh = site.data.repositories %}
