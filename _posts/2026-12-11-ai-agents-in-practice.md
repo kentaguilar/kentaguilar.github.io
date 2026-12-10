@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AI Agents in Practice - What They Are, How They Work, and Where They Break
-date: 2026-12-11 09:00:00 +0800
+date: 2026-12-11 06:00:00 +0800
 description: A practical, slightly opinionated look at AI agents, from the basic loop and tool calling to memory, multi-agent setups, evaluation and the guardrails that keep them out of trouble.
 tags: ai agents llm claude engineering
 categories: ai
