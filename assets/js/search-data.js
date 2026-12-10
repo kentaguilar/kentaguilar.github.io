@@ -16,6 +16,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/index.html";
           },
+        },{id: "nav-articles",
+          title: "Articles",
+          description: "Everything I have written on engineering, AI, automation and leadership, newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/articles/";
+          },
         },{id: "nav-projects",
           title: "Projects",
           description: "Platforms, products, open-source tools and AI experiments I have built and led.",
