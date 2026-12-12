@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">MCP servers explained: an AI host connected through MCP clients to servers for GitHub, a database and files</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0d2420"/></linearGradient>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <text x="64" y="118" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800" fill="#e2e8f0" letter-spacing="-2">MCP servers, <tspan fill="url(#mg)">explained</tspan></text>
+
+  <!-- host -->
+  <rect x="64" y="190" width="400" height="360" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="98" cy="222" r="7" fill="#fb7185"/><circle cx="122" cy="222" r="7" fill="#fbbf24"/><circle cx="146" cy="222" r="7" fill="#34d399"/>
+  <text x="96" y="282" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800" fill="#e2e8f0">AI app (host)</text>
+  <text x="96" y="312" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#94a3b8">Claude Desktop, Claude Code, an IDE</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="19" fill="#e2e8f0">
+    <rect x="96" y="346" width="336" height="48" rx="10" fill="#10302a" stroke="#34d399" stroke-width="2"/><text x="118" y="377">client ① ─ github</text>
+    <rect x="96" y="408" width="336" height="48" rx="10" fill="#0f2a3a" stroke="#38bdf8" stroke-width="2"/><text x="118" y="439">client ② ─ postgres</text>
+    <rect x="96" y="470" width="336" height="48" rx="10" fill="#1c1f3d" stroke="#a78bfa" stroke-width="2"/><text x="118" y="501">client ③ ─ files</text>
+  </g>
+
+  <!-- wires -->
+  <g stroke-width="3" fill="none" stroke-dasharray="8 8">
+    <path d="M 432 370 C 560 370 600 260 720 260" stroke="#34d399"/>
+    <path d="M 432 432 C 560 432 600 390 720 390" stroke="#38bdf8"/>
+    <path d="M 432 494 C 560 494 600 520 720 520" stroke="#a78bfa"/>
+  </g>
+  <text x="580" y="468" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#94a3b8">JSON-RPC</text>
+
+  <!-- servers -->
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect x="720" y="214" width="416" height="92" rx="14" fill="#10302a" stroke="#34d399" stroke-width="3"/>
+    <text x="748" y="254" font-size="24" font-weight="800" fill="#e2e8f0">GitHub server</text>
+    <text x="748" y="284" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#6ee7b7">tools: create_issue, list_prs</text>
+    <rect x="720" y="344" width="416" height="92" rx="14" fill="#0f2a3a" stroke="#38bdf8" stroke-width="3"/>
+    <text x="748" y="384" font-size="24" font-weight="800" fill="#e2e8f0">Postgres server</text>
+    <text x="748" y="414" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#7dd3fc">resources: schema · tools: query</text>
+    <rect x="720" y="474" width="416" height="92" rx="14" fill="#1c1f3d" stroke="#a78bfa" stroke-width="3"/>
+    <text x="748" y="514" font-size="24" font-weight="800" fill="#e2e8f0">Filesystem server</text>
+    <text x="748" y="544" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#c4b5fd">tools: read_file, search</text>
+  </g>
+</svg>
