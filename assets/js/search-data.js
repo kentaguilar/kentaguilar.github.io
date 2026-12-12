@@ -51,7 +51,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/contact/";
           },
-        },{id: "post-ai-agents-in-practice-what-they-are-how-they-work-and-where-they-break",
+        },{id: "post-what-are-mcp-servers-and-how-do-they-actually-work",
+        
+          title: "What Are MCP Servers, and How Do They Actually Work?",
+        
+        description: "A plain-English guide to the Model Context Protocol, from the USB-C analogy to the JSON-RPC messages underneath, with a small server you can build in an afternoon.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mcp-servers-explained/";
+          
+        },
+      },{id: "post-ai-agents-in-practice-what-they-are-how-they-work-and-where-they-break",
         
           title: "AI Agents in Practice - What They Are, How They Work, and Where...",
         
