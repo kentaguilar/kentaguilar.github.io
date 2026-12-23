@@ -51,7 +51,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/contact/";
           },
-        },{id: "post-what-are-mcp-servers-and-how-do-they-actually-work",
+        },{id: "post-llms-and-python-from-first-api-call-to-something-useful",
+        
+          title: "LLMs and Python: From First API Call to Something Useful",
+        
+        description: "A practical guide to building with large language models in Python, covering your first call, structured outputs, streaming, tools, error handling and testing.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/llms-and-python/";
+          
+        },
+      },{id: "post-what-are-mcp-servers-and-how-do-they-actually-work",
         
           title: "What Are MCP Servers, and How Do They Actually Work?",
         

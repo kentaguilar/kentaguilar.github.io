@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t">
+  <title id="t">LLMs and Python: a messy support email goes through a Python function that calls an LLM and comes out as a typed Ticket object</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#1a1f3a"/></linearGradient>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <text x="64" y="118" font-size="68" font-weight="800" fill="#e2e8f0" letter-spacing="-2">LLMs <tspan fill="url(#mg)">+ Python</tspan></text>
+    <text x="64" y="162" font-size="24" fill="#94a3b8">From first API call to something useful</text>
+  </g>
+
+  <!-- wires -->
+  <g stroke-width="3" fill="none" stroke-dasharray="8 8">
+    <path d="M 344 385 H 412" stroke="#fb7185"/>
+    <path d="M 788 385 H 856" stroke="#34d399"/>
+  </g>
+
+  <!-- input -->
+  <rect x="64" y="260" width="280" height="250" rx="18" fill="#2a1524" stroke="#fb7185" stroke-width="3"/>
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <text x="92" y="304" font-size="24" font-weight="800" fill="#e2e8f0">Messy email</text>
+    <g font-size="19" fill="#fda4af">
+      <text x="92" y="350">Hi, I was charged</text>
+      <text x="92" y="380">twice for order</text>
+      <text x="92" y="410">A-1042. Please fix</text>
+      <text x="92" y="440">this today!</text>
+    </g>
+  </g>
+
+  <!-- function -->
+  <rect x="412" y="220" width="376" height="330" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="444" cy="252" r="7" fill="#fb7185"/><circle cx="468" cy="252" r="7" fill="#fbbf24"/><circle cx="492" cy="252" r="7" fill="#34d399"/>
+  <text x="760" y="258" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#94a3b8">triage.py</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="19" fill="#e2e8f0">
+    <text x="440" y="312"><tspan fill="#c4b5fd">def</tspan> <tspan fill="#7dd3fc">triage</tspan>(email):</text>
+    <text x="482" y="346">r = messages.parse(</text>
+    <text x="524" y="380">system=<tspan fill="#fcd34d">RULES</tspan>,</text>
+    <text x="524" y="414">messages=[...],</text>
+    <text x="524" y="448">output=<tspan fill="#6ee7b7">Ticket</tspan>,</text>
+    <text x="482" y="482">)</text>
+    <text x="482" y="516"><tspan fill="#c4b5fd">return</tspan> r.parsed</text>
+  </g>
+
+  <!-- output -->
+  <rect x="856" y="260" width="280" height="250" rx="18" fill="#10302a" stroke="#34d399" stroke-width="3"/>
+  <text x="884" y="304" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="800" fill="#e2e8f0">Typed Ticket</text>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="18" fill="#6ee7b7">
+    <text x="884" y="350">category: billing</text>
+    <text x="884" y="384">urgency:  high</text>
+    <text x="884" y="418">order_id: A-1042</text>
+    <text x="884" y="452">summary:  "..."</text>
+  </g>
+</svg>
