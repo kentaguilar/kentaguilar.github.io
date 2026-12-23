@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "C:/Projects/repos/kentaguilar.github.io/docker-compose.yml", "up"],
+      "port": 8080
+    }
+  ]
+}
